@@ -1,0 +1,43 @@
+﻿@model List<string>
+
+<div id="kategoriCarousel" class="carousel slide my-5" data-bs-ride="false">
+    <div class="carousel-inner px-5">
+        @* İlk 5 Kategori (Slider 1. Sayfa) *@
+        <div class="carousel-item active">
+            <div class="d-flex justify-content-center gap-4">
+                @foreach (var item in Model.Take(5))
+                {
+                    <partial name="~/Views/Shared/_KategoriKartPartial.cshtml" model="item" />
+                }
+            </div>
+        </div>
+        @* Sonraki 5 Kategori (Slider 2. Sayfa) *@
+        <div class="carousel-item">
+            <div class="d-flex justify-content-center gap-4">
+                @foreach (var item in Model.Skip(5))
+                {
+                    <partial name="~/Views/Shared/_KategoriKartPartial.cshtml" model="item" />
+                }
+            </div>
+        </div>
+    </div>
+
+    @* Kaydırma Butonları *@
+    <button class="carousel-control-prev" type="button" data-bs-target="#kategoriCarousel" data-bs-slide="prev" style="width: 5%; filter: brightness(0.5);">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Geri</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#kategoriCarousel" data-bs-slide="next" style="width: 5%; filter: brightness(0.5);">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">İleri</span>
+    </button>
+
+    <script>
+        // Carousel'in otomatik dönmesini istemiyorsan:
+        var myCarousel = document.querySelector('#kategoriCarousel')
+        var carousel = new bootstrap.Carousel(myCarousel, {
+          interval: false,
+          wrap: true
+        })
+    </script>
+</div>

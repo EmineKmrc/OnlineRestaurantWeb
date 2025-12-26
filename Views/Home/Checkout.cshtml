@@ -1,0 +1,226 @@
+﻿@{
+    ViewData["Title"] = "Ödeme Seçenekleri";
+}
+
+<div class="container my-5" style="max-width: 1100px;">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 15px;">
+                <h6 class="fw-bold mb-3">Çevreyi Koru</h6>
+                <div class="form-check p-3 border rounded-3" style="background: #fdfdfd;">
+                    <input class="form-check-input ms-0 me-3" type="checkbox" id="servisIstemiyorum">
+                    <label class="form-check-label small text-muted" for="servisIstemiyorum">
+                        Bana servis (plastik çatal, bıçak, peçete) gönderme.
+                    </label>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4" style="border-radius: 15px;">
+                <h6 class="fw-bold mb-3">Ödeme Yöntemi</h6>
+                <div class="border rounded-4 overflow-hidden">
+                    <div class="list-group list-group-flush">
+                        <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3" data-bs-toggle="modal" data-bs-target="#kartEkleModal">
+                            <span class="bg-light rounded px-2 py-1 fw-bold" style="color: var(--leaf-green);">+</span>
+                            <span id="cardStatusText" class="small fw-bold" style="color: var(--forest-green);">Kredi/Banka Kartı Ekle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-check mt-4 ms-2">
+                    <input class="form-check-input" type="checkbox" id="threeDSecureCheck">
+                    <label class="form-check-label small fw-bold text-muted" for="threeDSecureCheck">
+                        Sadece 3D Secure ile ödemek istiyorum
+                    </label>
+                </div>
+
+                <div class="text-center mt-5">
+                    <img src="~/images/masterpass.png" style="height: 25px;" alt="Masterpass">
+                    <p style="font-size: 10px;" class="text-muted mt-1">Kart bilgileri MasterPass güvencesiyle tutulmaktadır.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 15px;">
+                <div class="d-flex">
+                    <button class="btn flex-grow-1 rounded-0 py-3 fw-bold text-white" onclick="siparisVerCheck()" style="background: var(--leaf-green); border:none;">Sipariş Ver</button>
+                    <div class="bg-white px-4 d-flex align-items-center fw-bold border-start" style="color: var(--forest-green);">₺435,00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="kartEkleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-0">
+                <h6 class="modal-title fw-bold mx-auto ps-4" style="color: var(--forest-green);">Kart Ekle</h6>
+                <button type="button" class="btn-close shadow-none btn-sm" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body px-4 pb-4">
+                <div class="d-flex gap-3 align-items-center mb-4 p-2 rounded-3" style="background: var(--cream-beige);">
+                    <img src="~/images/logo1.png" style="width: 40px;" alt="Güvenlik">
+                    <div>
+                        <h6 class="fw-bold mb-1" style="color: var(--forest-green); font-size: 13px;">Güvenlik</h6>
+                        <p class="text-muted mb-0" style="font-size: 10px; line-height: 1.4;">MasterPass ve Mastercard güvencesi altındadır.</p>
+                    </div>
+                </div>
+
+                <input type="text" class="form-control mb-3 py-2" placeholder="Karta İsim Ver" style="font-size: 13px; border-radius: 10px;">
+
+                <input type="text" id="cardNumInput" class="form-control mb-3 py-2" placeholder="Kart Numarası (16 Hane)" maxlength="16" style="font-size: 13px; border-radius: 10px;">
+
+                <p class="text-muted mb-2" style="font-size: 12px;">Kartın Son Kullanma Tarihi:</p>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <select class="form-select py-2" id="expMonth" style="font-size: 13px; border-radius: 10px;">
+                            <option selected disabled>Ay</option>
+                            @for (int m = 1; m <= 12; m++)
+                            {
+                                <option>@m.ToString("D2")</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <select class="form-select py-2" id="expYear" style="font-size: 13px; border-radius: 10px;">
+                            <option selected disabled>Yıl</option>
+                            @for (int y = 2025; y <= 2030; y++)
+                            {
+                                <option>@y</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="terms">
+                    <label class="form-check-label text-muted" for="terms" style="font-size: 11px;">Kullanım Koşullarını okudum.</label>
+                </div>
+
+                <button type="button" onclick="kartKaydetVeKapat()" class="btn w-100 rounded-pill py-2 fw-bold text-white" style="background: var(--leaf-green); border:none;">Devam</button>
+
+                <div class="mt-4 d-flex justify-content-center align-items-center gap-3 border-top pt-3">
+                    <img src="~/images/logo2.png" height="20">
+                    <img src="~/images/logo3.png" height="20">
+                    <img src="~/images/logo4.png" height="20">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // Kartı kaydeder ve modalı kapatır
+    function kartKaydetVeKapat() {
+        const cardNum = document.getElementById('cardNumInput').value;
+        const terms = document.getElementById('terms').checked;
+
+        if (cardNum.length !== 16) {
+            Swal.fire('Hata', 'Kart numarası 16 haneli olmalıdır!', 'error');
+            return;
+        }
+        if (!terms) {
+            Swal.fire('Uyarı', 'Lütfen kullanım koşullarını onaylayın.', 'warning');
+            return;
+        }
+
+        // Başarılı kayıt simülasyonu
+        const modal = bootstrap.Modal.getInstance(document.getElementById('kartEkleModal'));
+        modal.hide();
+
+        document.getElementById('cardStatusText').innerText = "Kart Kaydedildi: **** **** **** " + cardNum.slice(-4);
+        document.getElementById('cardStatusText').style.color = "#618352"; // Yaprak yeşili
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Kart Kaydedildi',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
+
+    function siparisVerCheck() {
+        const is3D = document.getElementById('threeDSecureCheck').checked;
+        const cardSaved = document.getElementById('cardStatusText').innerText.includes("Kaydedildi");
+
+        if (!cardSaved) {
+            Swal.fire('Uyarı', 'Lütfen önce bir ödeme yöntemi ekleyin.', 'warning');
+            return;
+        }
+
+        if (is3D) {
+            Swal.fire({
+                width: '450px',
+                showConfirmButton: false,
+                html: `
+                    <div style="font-family: Arial, sans-serif; border: 1px solid #ddd; padding: 10px; text-align: left; background-color: white;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ed1c24; padding-bottom: 5px;">
+                             <div style="display: flex; align-items: center; gap: 5px;">
+                                <img src="https://img.icons8.com/color/48/000000/google-pay.png" height="20" style="filter: hue-rotate(140deg);">
+                                <span style="color: #0093ac; font-weight: bold; font-size: 11px;">GÜVENLİ ÖDE</span>
+                            </div>
+                            <img src="/images/ziraat.png" height="35" alt="Ziraat Bankası">
+                        </div>
+                        <h6 style="text-align: center; margin-top: 20px; font-weight: bold; color: #333; font-size: 15px;">Doğrulama kodunu giriniz</h6>
+                        <table style="width: 100%; font-size: 13px; margin-top: 15px; color: #444;">
+                            <tr style="height: 25px;"><td>İşyeri Adı:</td><td style="font-weight: bold;">LEZZET PİKSEL</td></tr>
+                            <tr style="height: 25px;"><td>İşlem Tutarı:</td><td style="font-weight: bold;">435,00 TL</td></tr>
+                            <tr style="height: 25px;"><td>İşlem Tarihi:</td><td style="font-weight: bold;">@DateTime.Now.ToString("dd.MM.yyyy - HH:mm")</td></tr>
+                            <tr style="height: 25px;"><td>Kart Numarası:</td><td style="font-weight: bold;">XXXX XXXX XXXX ${document.getElementById('cardNumInput').value.slice(-4)}</td></tr>
+                        </table>
+                        <p style="font-size: 11px; text-align: center; color: #777; margin-top: 15px;">Şifreniz nolu cep telefonunuza gönderilecektir.<br>Referans no: ONGQEOQP</p>
+                        <div style="margin-top: 20px;">
+                            <label style="font-weight: bold; font-size: 13px;">Doğrulama Kodu</label>
+                            <input type="text" id="3dCode" class="form-control" style="border: 1px solid #ccc; height: 45px; margin-top: 8px; text-align: center; font-size: 18px; letter-spacing: 5px;">
+                        </div>
+                        <button onclick="onayla3D()" style="width: 100%; background: #618352; color: white; border: none; padding: 12px; font-weight: bold; margin-top: 20px; cursor: pointer; border-radius: 5px; font-size: 16px;">Onayla</button>
+                        <div style="text-align: center; margin-top: 15px; font-size: 12px; color: #333;">Kalan Süre: <span id="timer" style="font-weight: bold;">2:55</span></div>
+                        <div style="display: flex; justify-content: space-around; margin-top: 15px; font-size: 12px; color: #0093ac; font-weight: bold; cursor: pointer;">
+                            <span>İşlemi İptal Et</span><span>Yardım</span>
+                        </div>
+                    </div>
+                `
+            });
+            startTimer();
+        } else {
+            Swal.fire({
+                icon: 'success',
+                title: 'Başarılı!',
+                text: 'Siparişiniz alındı.',
+                confirmButtonColor: '#618352'
+            }).then(() => window.location.href='/Home/SıparısTakip');
+        }
+    }
+
+    function onayla3D() {
+        const code = document.getElementById('3dCode').value;
+        if(code && code.length >= 4) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Ödeme Onaylandı!',
+                text: 'Afiyet olsun!',
+                confirmButtonColor: '#618352'
+            }).then(() => window.location.href='/Home/SıparısTakip');
+        } else {
+            alert("Lütfen geçerli bir kod giriniz!");
+        }
+    }
+
+    function startTimer() {
+        let time = 175;
+        let x = setInterval(() => {
+            let min = Math.floor(time / 60);
+            let sec = time % 60;
+            let display = document.getElementById('timer');
+            if(display) {
+                display.innerHTML = min + ":" + (sec < 10 ? '0' : '') + sec;
+            } else {
+                clearInterval(x);
+            }
+            if (time <= 0) clearInterval(x);
+            time--;
+        }, 1000);
+    }
+</script>

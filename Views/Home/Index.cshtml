@@ -1,0 +1,306 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="hero-section" style="position: relative; height: 65vh; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+    <video autoplay muted loop playsinline style="position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+        <source src="~/videos/video.mp4" type="video/mp4">
+    </video>
+    <div class="text-center p-5 shadow-lg" style="background: rgba(55, 45, 37, 0.6); border-radius: 20px; border: 1px solid var(--vanilla-cream);">
+        <h1 class="display-3 fw-bold" style="color: var(--vanilla-cream); text-shadow: 2px 2px 4px #000;">LEZZET PİKSEL</h1>
+        <p class="lead text-white fw-bold">Piksel Piksel İşlenmiş Doğal Lezzetler</p>
+
+        <a href="/Home/Menu" class="btn btn-lg rounded-pill px-5 fw-bold text-white shadow"
+           style="background-color: var(--leaf-green); border: none;">
+            MENÜYÜ KEŞFET
+        </a>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 style="color: var(--charcoal-brown);" class="fw-bold">Popüler Kategoriler</h2>
+        <div style="height: 4px; width: 60px; background: var(--leaf-green); margin: 10px auto;"></div>
+    </div>
+
+    <div class="position-relative px-5">
+        <button class="btn position-absolute start-0 top-50 translate-middle-y z-3 shadow-sm bg-white rounded-circle slider-nav-btn"
+                onclick="scrollSlider('left')">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div id="categorySlider" class="d-flex overflow-auto gap-3 pb-4 no-scrollbar" style="scroll-behavior: smooth;">
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Börek" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/börek.png" class="img-fluid mb-2 mx-auto" alt="Börek">
+                        <h6 class="fw-bold mb-0">Börek</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Burger" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/burger.png" class="img-fluid mb-2 mx-auto" alt="Burger">
+                        <h6 class="fw-bold mb-0">Burger</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Döner" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/döner.png" class="img-fluid mb-2 mx-auto" alt="Döner">
+                        <h6 class="fw-bold mb-0">Döner</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Ev Yemekleri" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/evyemekleri.png" class="img-fluid mb-2 mx-auto" alt="Ev Yemekleri">
+                        <h6 class="fw-bold mb-0">Ev Yemekleri</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=İçecek" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/icecek.png" class="img-fluid mb-2 mx-auto" alt="İçecek">
+                        <h6 class="fw-bold mb-0">İçecek</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Kahvaltı" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/kahvalti.png" class="img-fluid mb-2 mx-auto" alt="Kahvaltı">
+                        <h6 class="fw-bold mb-0">Kahvaltı</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Kebap" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/kebap.png" class="img-fluid mb-2 mx-auto" alt="Kebap">
+                        <h6 class="fw-bold mb-0">Kebap</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Köfte" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/köfte.png" class="img-fluid mb-2 mx-auto" alt="Köfte">
+                        <h6 class="fw-bold mb-0">Köfte</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Tatlılar" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/pastatatlı.png" class="img-fluid mb-2 mx-auto" alt="Tatlılar">
+                        <h6 class="fw-bold mb-0">Tatlılar</h6>
+                    </div>
+                </a>
+            </div>
+
+            <div class="category-item flex-shrink-0">
+                <a href="/Home/KategoriDetay?kategoriAd=Pizza" class="category-card-link">
+                    <div class="card border-0 shadow-sm p-3 text-center h-100 category-card">
+                        <img src="~/images/categories/pizza.png" class="img-fluid mb-2 mx-auto" alt="Pizza">
+                        <h6 class="fw-bold mb-0">Pizza</h6>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <button class="btn position-absolute end-0 top-50 translate-middle-y z-3 shadow-sm bg-white rounded-circle slider-nav-btn"
+                onclick="scrollSlider('right')">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</div>
+<script>
+    function scrollSlider(direction) {
+        const slider = document.getElementById('categorySlider');
+        const scrollAmount = 350; // Her tıklamada kayacak miktar
+
+        if (direction === 'left') {
+            slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        } else {
+            slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+    }
+</script>
+<footer class="pt-5 mt-5 bg-white" style="border-top: 1px solid #eee;">
+    <div class="container pb-5">
+        <div class="row g-4 text-start">
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold mb-4" style="color:  #436137;">Lezzet'i indir!</h6>
+                
+                    
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-4" style="color:  #436137;">Lezzet'i keşfet</h6>
+                <ul class="list-unstyled small d-grid gap-2 text-muted">
+                    <li>Hakkımızda</li>
+                    <li>Kariyer</li>
+                    <li>İletişim</li>
+                    <li>Sosyal Sorumluluk</li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold mb-4" style="color:  #436137;">Yardıma mı ihtiyacın var?</h6>
+                <ul class="list-unstyled small d-grid gap-2 text-muted">
+                    <li>Sıkça Sorulan Sorular</li>
+                    <li>Gizlilik Politikası</li>
+                    <li>Kullanım Koşulları</li>
+                    <li>Çerez Politikası</li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-4" style="color:  #436137;">İş Ortağımız Ol</h6>
+                <ul class="list-unstyled small d-grid gap-2 text-muted">
+                    <li>Bayimiz Olun</li>
+                    <li>Deponu Kirala</li>
+                    <li>Zincir Restoranlar</li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6 text-center">
+                <div class="qr-card p-2 border rounded shadow-sm d-inline-block bg-white">
+                    <img src="~/images/etbis_qr.png" style="width: 85px;" alt="ETBİS">
+                    <p class="mb-0 mt-2 fw-bold text-danger" style="font-size: 9px;">ETBİS'e kayıtlıdır.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-4 border-top" style="background-color: #fafafa;">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <div class="small text-muted">
+                © 2025 Lezzet Piksel • <a href="#" class="text-decoration-none" style="color:  #436137;">Bilgi Toplumu Hizmetleri</a>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <div class="d-flex gap-3 fs-5 text-muted">
+                    <i class="bi bi-facebook"></i>
+                    <i class="bi bi-twitter-x"></i>
+                    <i class="bi bi-instagram"></i>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3">
+                    <i class="bi bi-globe"></i> Türkçe (TR)
+                </button>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* Slider için Kaydırma Çubuğunu Gizle */
+    .category-scroll-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-scroll-container {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .category-item {
+        min-width: 200px; /* Her kartın genişliği */
+    }
+
+    .category-card-link {
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .category-card {
+        background-color: var(--off-white);
+        border-radius: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+            background-color: #fcfbf7; /* Hafif krem tonu */
+        }
+
+        .category-card img {
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .category-card h6 {
+            margin-bottom: 0;
+            color: var(--forest-green);
+        }
+
+
+    /* Slider Butonları */
+    .slider-nav-btn {
+        width: 45px;
+        height: 45px;
+        border: 1px solid #eee !important;
+        color: var(--forest-green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+
+    .slider-nav-btn:hover {
+        background-color: var(--forest-green) !important;
+        color: white;
+    }
+
+    /* Kategori Kartları */
+    .category-item {
+        width: 160px; /* Kart genişliği */
+    }
+
+    .category-card {
+        background-color: #fcfbf7;
+        border-radius: 18px;
+        transition: 0.3s;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            background-color: white;
+        }
+
+        .category-card img {
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .category-card h6 {
+            color: var(--forest-green);
+            font-size: 0.95rem;
+        }
+
+    /* Kaydırma Çubuğunu Gizle */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+</style>

@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "Sipariş Takip";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm p-4 mb-4 text-center" style="border-radius: 25px; background-color: var(--off-white);">
+                <h2 class="fw-bold" style="color: var(--forest-green);">SİPARİŞİNİZ HAZIRLANIYOR!</h2>
+                <p class="text-muted">Sipariş No: <span class="fw-bold" style="color: var(--leaf-green);">#LP-20251224</span></p>
+                <div class="d-flex justify-content-center gap-4 mt-3">
+                    <div class="text-center">
+                        <small class="text-muted d-block">Sipariş Zamanı</small>
+                        <span class="fw-bold">@DateTime.Now.ToString("HH:mm")</span>
+                    </div>
+                    <div class="vr"></div>
+                    <div class="text-center">
+                        <small class="text-muted d-block">Tahmini Varış</small>
+                        <span class="fw-bold" style="color: var(--leaf-green);">15-20 Dakika</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-5 mb-4" style="border-radius: 30px; background-color: white;">
+                <div class="track-container position-relative">
+                    <div class="progress" style="height: 6px; background-color: #e9ecef; position: absolute; top: 25px; left: 0; right: 0; z-index: 1;">
+                        <div class="progress-bar" id="trackingProgress" role="progressbar" style="width: 35%; background-color: var(--leaf-green);" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between position-relative" style="z-index: 2;">
+                        <div class="step-item text-center">
+                            <div class="icon-circle shadow-sm mb-2 active-step">
+                                <img src="/images/tık.png" style="width: 30px;" alt="Alındı">
+                            </div>
+                            <small class="fw-bold d-block">Sipariş Alındı</small>
+                            <span class="text-muted" style="font-size: 10px;">@DateTime.Now.AddMinutes(-2).ToString("HH:mm")</span>
+                        </div>
+
+                        <div class="step-item text-center">
+                            <div class="icon-circle shadow-sm mb-2 active-step pulse-animation">
+                                <img src="/images/hazır.png" style="width: 30px;" alt="Hazırlanıyor">
+                            </div>
+                            <small class="fw-bold d-block">Hazırlanıyor</small>
+                            <span class="text-muted" style="font-size: 10px;">İşlemde</span>
+                        </div>
+
+                        <div class="step-item text-center">
+                            <div class="icon-circle shadow-sm mb-2 wait-step">
+                                <img src="/images/yol.png" style="width: 35px;" alt="Yolda">
+                            </div>
+                            <small class="fw-bold d-block text-muted">Yolda</small>
+                        </div>
+
+                        <div class="step-item text-center">
+                            <div class="icon-circle shadow-sm mb-2 wait-step">
+                                <img src="/images/son.png" style="width: 30px;" alt="Afiyet Olsun">
+                            </div>
+                            <small class="fw-bold d-block text-muted">Teslim Edildi!</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4" style="border-radius: 25px; background-color: var(--cream-beige);">
+                <h6 class="fw-bold mb-4" style="color: var(--charcoal-brown);">Sipariş Detayı</h6>
+
+                <div id="dynamicOrderContent"></div>
+
+                <div class="d-flex justify-content-between mt-3 px-2 border-top pt-3">
+                    <span class="fw-bold">Toplam Tutar</span>
+                    <span class="fw-bold fs-4" id="orderTotalPrice" style="color: var(--forest-green);">0,00 TL</span>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="/Home/Index" class="btn rounded-pill px-4 py-2 text-white shadow-sm" style="background-color: var(--charcoal-brown); border:none;">
+                    Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // LocalStorage'dan sepet verilerini al
+        const orderData = JSON.parse(localStorage.getItem('lastOrder')) || [];
+        const orderTotal = localStorage.getItem('lastOrderTotal') || "0,00 TL";
+
+        const contentDiv = document.getElementById('dynamicOrderContent');
+        const priceSpan = document.getElementById('orderTotalPrice');
+
+        // Toplam tutarı yazdır
+        priceSpan.innerText = orderTotal;
+
+        // Eğer sepet boşsa mesaj göster
+        if (orderData.length === 0) {
+            contentDiv.innerHTML = '<p class="text-muted small">Sipariş bilgisi bulunamadı.</p>';
+            return;
+        }
+
+        // Sepetteki her ürün için HTML oluştur
+        let htmlContent = "";
+        orderData.forEach(item => {
+            htmlContent += `
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="${item.image}"
+                             class="rounded-3 shadow-sm"
+                             style="width: 55px; height: 55px; object-fit: cover;"
+                             alt="${item.name}">
+                        <div>
+                            <span class="fw-bold d-block small">${item.quantity}x ${item.name}</span>
+                            <small class="text-muted" style="font-size: 11px;">Lezzet Piksel Özel Seçimi</small>
+                        </div>
+                    </div>
+                    <span class="fw-bold small">${(parseFloat(item.price) * parseInt(item.quantity)).toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL</span>
+                </div>
+            `;
+        });
+
+        contentDiv.innerHTML = htmlContent;
+    });
+</script>
+
+<style>
+    /* Mevcut stillerini aynen koruyorsun */
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        border: 3px solid #f8f9fa;
+        transition: 0.3s;
+        overflow: hidden;
+    }
+
+        .icon-circle img {
+            display: block;
+        }
+
+    .active-step {
+        border-color: var(--leaf-green) !important;
+    }
+
+    .wait-step {
+        opacity: 0.5;
+    }
+
+    .pulse-animation {
+        animation: pulse-green 2s infinite;
+    }
+
+    @@keyframes pulse-green {
+        0% {
+            box-shadow: 0 0 0 0 rgba(97, 131, 82, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 15px rgba(97, 131, 82, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(97, 131, 82, 0);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+        }
+
+            .icon-circle img {
+                width: 25px !important;
+            }
+
+        .step-

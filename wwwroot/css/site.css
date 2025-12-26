@@ -1,0 +1,46 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+:root {
+    /* Senin Gönderdiðin Yeni Doðal Tonlar */
+    --forest-green: #436137; /* Navbar ve baþlýklarýn rengi. */
+    --leaf-green: #618352; /* Yaprak Yeþili - Baþarý mesajlarý veya sepet butonlarý */
+    --moss-green: #5b633d; /* Yosun Yeþili - Ýkincil vurgular */
+    --dark-espresso: #372d25; /* Koyu Kahve - Footer (Alt Bilgi) arka planý*/
+    --stone-grey: #817b70; /* Taþ Grisi - Yardýmcý metinler. Örneðin "Yorum yazýlmamýþ" veya "Kargo ücretsiz" gibi daha sönük durmasý gereken küçük yazýlar için. */
+    --vanilla-cream: #d8d3a4; /* Ýkincil arka plan veya vurgu alanlarý. Özellikle footer'daki ince çizgiler veya hover (üzerine gelince) efektleri için idealdir. */
+    /* Önceki Paletimizle Uyumu */
+    --pale-olive: #bcab85; /*Border (kenarlýk) ve ayraçlar. Navbar'ýn altýna çektiðimiz o ince çizgi veya özel butonlarýn çerçeveleri için harikadýr*/
+    --charcoal-brown: #3d3625; /*Ana metin rengi. Sitedeki tüm uzun yazýlar ve açýklamalar bu renk olmalý.*/
+    --cream-beige: #ebe9dc; /* Tüm sitenin ana arka plan*/
+    --soft-terracotta: #c49a7a; /*Vurgu ve uyarýlar. Örneðin indirim oranlarý veya "Günün Menüsü" gibi dikkat çekmesi gereken turuncumsu toprak tonu.*/
+    --off-white: #f8f7f2; /*Kartlarýn ve bölümlerin (section) iç rengi. Arka plan kremken, üzerine gelen yemek kartlarýnýn veya QR kutusunun içini bu renk yaparak derinlik kazandýrýrsýn.*/
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

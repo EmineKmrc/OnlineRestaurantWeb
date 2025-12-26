@@ -1,0 +1,142 @@
+﻿@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold" style="color: var(--forest-green);">SEPETİM</h2>
+        <div style="height: 4px; width: 60px; background: var(--leaf-green); margin: 10px auto;"></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4" style="background-color: var(--off-white); border-radius: 25px;">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr style="color: var(--charcoal-brown);">
+                                <th scope="col" colspan="2">Ürün</th>
+                                <th scope="col">Adet</th>
+                                <th scope="col">Fiyat</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="sepetTablosu">
+                            @* Örnek Sepet Ürünleri *@
+                            @for (int i = 1; i <= 3; i++)
+                            {
+                                <tr class="sepet-satir">
+                                    <td style="width: 100px;">
+                                        <img src="https://via.placeholder.com/80" class="rounded-3" alt="Yemek">
+                                    </td>
+                                    <td>
+                                        <h6 class="fw-bold mb-0" style="color: var(--charcoal-brown);">Örnek Lezzet @i</h6>
+                                        <small class="text-muted">Piksel Piksel Lezzet</small>
+                                    </td>
+                                    <td>
+                                        <div class="input-group input-group-sm shadow-sm" style="width: 90px; border-radius: 50px; overflow: hidden; border: 1px solid var(--leaf-green);">
+                                            <button class="btn btn-white border-0" onclick="sepetAdetDegistir(this, -1)">-</button>
+                                            <input type="text" class="form-control text-center border-0 fw-bold sepet-adet" value="1" readonly>
+                                            <button class="btn btn-white border-0" onclick="sepetAdetDegistir(this, 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @* data-fiyat niteliği JavaScript'in hesaplama yapmasını sağlar *@
+                                        <span class="fw-bold urun-fiyat-text" data-fiyat="145" style="color: var(--forest-green);">145,00 TL</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm text-danger border-0" onclick="satirSil(this)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4" style="background-color: var(--cream-beige); border-radius: 25px; position: sticky; top: 20px;">
+                <h5 class="fw-bold mb-4" style="color: var(--forest-green);">SİPARİŞ ÖZETİ</h5>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Ara Toplam</span>
+                    <span id="araToplamText" class="fw-bold">435,00 TL</span>
+                </div>
+
+                <hr>
+                <div class="d-flex justify-content-between mb-4 mt-2">
+                    <span class="fs-5 fw-bold">Toplam</span>
+                    <span id="genelToplamText" class="fs-5 fw-bold" style="color: var(--forest-green);">435,00 TL</span>
+                </div>
+
+                <button class="btn btn-lg w-100 rounded-pill text-white fw-bold shadow"
+                        style="background-color: var(--leaf-green); border: none;"
+                        onclick="siparisVer()">
+                    SİPARİŞİ TAMAMLA
+                </button>
+
+                <a href="/Home/Menu" class="btn btn-link w-100 mt-3 text-decoration-none" style="color: var(--charcoal-brown);">
+                    <small>← Alışverişe Devam Et</small>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        sepetiHesapla();
+    });
+
+    function sepetAdetDegistir(buton, miktar) {
+        var input = buton.parentNode.querySelector('input');
+        var mevcut = parseInt(input.value);
+        if (mevcut + miktar >= 1) {
+            input.value = mevcut + miktar;
+            sepetiHesapla();
+        }
+    }
+
+    function sepetiHesapla() {
+        let toplam = 0;
+        const satirlar = document.querySelectorAll('.sepet-satir');
+        satirlar.forEach(satir => {
+            const adet = parseInt(satir.querySelector('.sepet-adet').value);
+            const fiyat = parseFloat(satir.querySelector('.urun-fiyat-text').getAttribute('data-fiyat'));
+            toplam += (adet * fiyat);
+        });
+        const formatliToplam = toplam.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + " TL";
+        document.getElementById('araToplamText').innerText = formatliToplam;
+        document.getElementById('genelToplamText').innerText = formatliToplam;
+        window.mevcutToplam = formatliToplam;
+    }
+
+    function satirSil(buton) {
+        buton.closest('tr').remove();
+        sepetiHesapla();
+    }
+
+    // --- BURASI KRİTİK: Verileri Sipariş Takip Sayfasına Hazırlayan Kısım ---
+    function siparisVer() {
+        const cartData = [];
+        const satirlar = document.querySelectorAll('.sepet-satir');
+
+        satirlar.forEach(satir => {
+            cartData.push({
+                name: satir.querySelector('h6').innerText,
+                quantity: satir.querySelector('.sepet-adet').value,
+                price: satir.querySelector('.urun-fiyat-text').getAttribute('data-fiyat'),
+                // Eğer img src'sini dinamik almak istersen:
+                image: satir.querySelector('img').src
+            });
+        });
+
+        // Veriyi tarayıcı hafızasına (LocalStorage) kaydediyoruz
+        localStorage.setItem('lastOrder', JSON.stringify(cartData));
+        localStorage.setItem('lastOrderTotal', window.mevcutToplam);
+
+        // Ödeme sayfasına yönlendir
+        window.location.href = '/Home/Checkout';
+    }
+</script>

@@ -1,0 +1,12 @@
+﻿@model string
+<div class="card border-0 shadow-sm" style="background-color: var(--off-white); border-radius: 20px; width: 180px; transition: 0.3s;">
+    <div class="p-3 text-center">
+        <img src="/images/categories/@(Model.Replace(" ", "").ToLower()).png"
+             class="img-fluid rounded-circle shadow-sm"
+             style="width: 100px; height: 100px; object-fit: cover; background: white;"
+             alt="@Model">
+    </div>
+    <div class="card-body text-center p-2">
+        <h6 class="fw-bold" style="color: var(--forest-green);">@Model</h6>
+    </div>
+</div>

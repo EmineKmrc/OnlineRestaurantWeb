@@ -1,0 +1,33 @@
+﻿@model OnlineRestaurant.Areas.Admin.Models.KategoriViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Yeni Kategori Ekle";
+}
+<div class="container-fluid py-4">
+    <div class="card shadow-lg border-0" style="border-radius: 20px; background-color: #f8f7f2;">
+        <div class="card-header bg-dark text-white p-3" style="border-radius: 20px 20px 0 0;">
+            <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i> Yeni Yemek Kategorisi Ekle</h5>
+        </div>
+        <div class="card-body p-5">
+            <form asp-area="Admin" asp-controller="Kategori" asp-action="Ekle" method="post" enctype="multipart/form-data">
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold" style="color: #372d25;">Kategori Adı</label>
+                    <input asp-for="Ad" class="form-control rounded-pill border-secondary p-3" placeholder="Örn: Kebaplar">
+                    <span asp-validation-for="Ad" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold" style="color: #372d25;">Kategori Görseli (PC'den Seç)</label>
+                    <input type="file" name="GorselDosyası" class="form-control rounded-pill border-secondary p-2" accept="image/*">
+                    <small class="text-muted d-block mt-1">Lütfen .png veya .jpg formatında bir dosya seçiniz.</small>
+                </div>
+
+                <div class="text-end mt-5">
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4 me-2">Vazgeç</a>
+                    <button type="submit" class="btn btn-success rounded-pill px-5 fw-bold shadow">KATEGORİYİ KAYDET</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

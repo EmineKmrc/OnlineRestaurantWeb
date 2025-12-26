@@ -1,0 +1,56 @@
+﻿@{
+    Layout = "_AdminLayout"; // Hocanın istediği özel admin teması
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h2 class="fw-bold" style="color: #372d25;">Hoş Geldiniz, Yönetici</h2>
+            <p class="text-muted">Restoranınızın tüm kontrolü burada.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 admin-card" style="border-radius: 20px; transition: 0.3s;">
+                <div class="card-body text-center p-5">
+                    <div class="icon-box mb-4 mx-auto" style="width: 80px; height: 80px; background: #618352; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-calendar-check text-white fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Rezervasyon Talepleri</h4>
+                    <p class="text-muted small">Gelen tüm rezervasyonları görüntüle, onayla veya sil.</p>
+                    <a href="/Admin/Rezervasyon/Index" class="btn btn-dark rounded-pill px-4 mt-2 fw-bold">Listeyi Görüntüle</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 admin-card" style="border-radius: 20px; transition: 0.3s;">
+                <div class="card-body text-center p-5">
+                    <div class="icon-box mb-4 mx-auto" style="width: 80px; height: 80px; background: #d8d3a4; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-grid-3x3-gap text-dark fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Kategori Yönetimi</h4>
+                    <p class="text-muted small">Yemek kategorilerini düzenle ve PC'den yeni resim ekle.</p>
+                    <a href="/Admin/Kategori/Ekle" class="btn btn-success rounded-pill px-4 mt-2 fw-bold">Yeni Kategori Ekle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+
+    .icon-box i {
+        transition: 0.3s;
+    }
+
+    .admin-card:hover .icon-box i {
+        transform: scale(1.1);
+    }
+</style>
