@@ -54,7 +54,7 @@ Explore the application at: [thegardenry.com.tr](https://thegardenry.com.tr/)
 
 ## 👥 Ekip ve Rol Dağılımı
 * **Ulviye Gülnihal Yüksel:** Backend Mimarisi, İlişkisel Veri Tabanı Tasarımı (MS SQL), Güvenlik Protokolleri, İş Mantığı ve Yayınlama (Deployment).
-* **Emine Kömürcü:** Frontend UI/UX Tasarımı, Responsive Arayüz Uygulaması ve Görsel Varlık Yönetimi.
+* **Emine Kömürcü:** Frontend UI/UX Tasarımı, Responsive Arayüz Uygulaması ve Görsel Varlık Yönetimi,İş Mantığı ve Yayınlama (Deployment).
 
 ## 🛠️ Teknoloji Yığını
 * **Framework:** .NET 9.0 (ASP.NET Core MVC).
